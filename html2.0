@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <!-- meu primeiro site!! -->
+  <meta charset="UTF-8">
+  <title>Luxo Aluguel de Iates</title>
+  <style>
+    /* reset basico que aprendi no youtube */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; /* impede que o padding quebre as larguras */
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: white;
+    }
+
+    /* ---- MENU ---- */
+    .menu {
+      background-color: #1a1a2e;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      margin: 0px 10px;
+      font-size: 14px;
+    }
+
+    .menu a:hover {
+      color: yellow;
+    }
+
+    .logo-texto {
+      color: #4fc3f7;
+      font-style: italic;
+      font-size: 20px;
+      float: left;
+      margin-left: 5px;
+    }
+
+    .links-menu {
+      margin-top: 10px;
+    }
+
+    /* ---- SISTEMA DE NAVEGAÇÃO APENAS COM CSS (:target) ---- */
+    .secao {
+      display: none;
+    }
+
+    #inicio {
+      display: block;
+    }
+
+    .secao:target {
+      display: block;
+    }
+
+    body:has(#aluguel:target) #inicio,
+    body:has(#destinos:target) #inicio,
+    body:has(#tripulacao:target) #inicio,
+    body:has(#contato:target) #inicio {
+      display: none;
+    }
+
+    /* ---- PAGINA INICIAL ---- */
+    .banner {
+      background-image: url('https://unsplash.com');
+      background-size: cover;
+      background-position: center;
+      height: 400px;
+      position: relative;
+    }
+
+    .caixa-texto {
+      background-color: rgba(0, 0, 0, 0.65);
+      color: white;
+      width: 320px;
+      padding: 20px;
+      position: absolute;
+      right: 40px;
+      top: 100px;
+    }
+
+    .caixa-texto h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .caixa-texto p {
+      font-size: 13px;
+    }
+
+    .caixa-texto span {
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    .duas-colunas {
+      display: table;
+      width: 100%;
+    }
+
+    .coluna {
+      display: table-cell;
+      width: 50%;
+      padding: 20px;
+      vertical-align: top;
+    }
+
+    .titulo-destinos {
+      background-color: #29b6f6;
+      color: white;
+      padding: 8px 12px;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .titulo-frota {
+      background-color: #c9a84c;
+      color: white;
+      padding: 8px 12px;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .coluna h3 {
+      font-style: italic;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .coluna p {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .coluna img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      margin-top: 10px;
+    }
+
+    /* ---- ALUGUEL ---- */
+    #aluguel {
+      padding: 30px;
+    }
+
+    #aluguel h1 {
+      color: #1a1a2e;
+      border-bottom: 3px solid #29b6f6;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .card-iate {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 20px;
+      width: 280px;
+      display: inline-block;
+      vertical-align: top;
+      margin-right: 15px;
+    }
+
+    .card-iate img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card-iate h3 {
+      color: #1a1a2e;
+      margin-top: 10px;
+    }
+
+    .card-iate p {
+      font-size: 13px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .card-iate .preco {
+      color: #c9a84c;
+      font-weight: bold;
+      font-size: 16px;
+      margin-top: 8px;
+    }
+
+    .btn-reservar {
+      background-color: #29b6f6;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .btn-reservar:hover {
+      background-color: #0288d1;
+    }
+
+    /* ---- DESTINOS ---- */
+    #destinos {
+      padding: 30px;
+    }
+
+    #destinos h1 {
+      color: #1a1a2e;
+      border-bottom: 3px solid #29b6f6;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .card-destino {
+      border: 1px solid #ccc;
+      padding: 0;
+      margin-bottom: 20px;
+      width: 260px;
+      display: inline-block;
+      vertical-align: top;
+      margin-right: 15px;
+      overflow: hidden;
+    }
+
+    .card-destino img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .card-destino h3 {
+      padding: 10px;
+      color: #1a1a2e;
+    }
+
+    .card-destino p {
+      padding: 0 10px 10px 10px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* ---- TRIPULACAO ---- */
+    #tripulacao {
+      padding: 30px;
+    }
+
+    #tripulacao h1 {
+      color: #1a1a2e;
+      border-bottom: 3px solid #c9a84c;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .card-membro {
+      display: inline-block;
+      vertical-align: top;
+      width: 200px;
+      margin-right: 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .card-membro img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #29b6f6;
+    }
+
+    .card-membro h3 {
+      margin-top: 10px;
+      color: #1a1a2e;
+    }
+
+    .card-membro p {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* ---- CONTATO ---- */
+    #contato {
+      background-image: url('https://unsplash.com');
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .caixa-contato {
+      background-color: rgba(255, 255, 255, 0.92);
+      padding: 40px;
+      width: 400px;
+      text-align: center;
+    }
+
+    .caixa-contato h2 {
+      color: #1a1a2e;
+      margin-bottom: 5px;
+    }
+
+    .caixa-contato .subtitulo {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .caixa-contato input,
+    .caixa-contato textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      font-size: 13px;
+      font-family: Arial;
+    }
+
+    .caixa-contato textarea {
+      height: 100px;
+      resize: none;
+    }
+
+    .btn-enviar {
+      background-color: #1a1a2e;
+      color: white;
+      border: none;
+      padding: 10px 30px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-enviar:hover {
+      background-color: #29b6f6;
+    }
+
+    /* ---- RODAPE ---- */
+    .rodape {
+      background-color: #eee;
+      text-align: center;
+      padding: 15px;
+      font-size: 12px;
+      color: #888;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENU DE NAVEGACAO -->
+  <div class="menu">
+    <span class="logo-texto">⚓ Luxo<br><small style="color:white; font-size: 10px;">Aluguel de iates</small></span>
+    <div class="links-menu">
+      <a href="#inicio">PÁGINA INICIAL</a> |
+      <a href="#aluguel">ALUGUEL DE IATE</a> |
+      <a href="#destinos">DESTINOS</a> |
+      <a href="#tripulacao">TRIPULAÇÃO</a> |
+      <a href="#contato">CONTATO</a>
+    </div>
+  </div>
+
+  <!-- PAGINA INICIAL -->
+  <div id="inicio" class="secao">
+    <div class="banner">
+      <div class="caixa-texto">
+        <h2>Você só encontra coisas boas,<br>se combinar luxo e paixão.</h2>
+        <p>⚓ Ligue agora para agendar as férias de sua vida: <span>(00) 8000-0000</span></p>
+      </div>
+    </div>
+
+    <div class="duas-colunas">
+      <div class="coluna">
+        <div class="titulo-destinos">⚙ Destinos</div>
+        <h3>Ilhas Paradisíacas</h3>
+        <p>Explore as águas mais cristalinas e os destinos mais exclusivos a bordo de nossas embarcações.</p>
+        <img src="https://unsplash.com" alt="Destinos">
+      </div>
+      <div class="coluna">
+        <div class="titulo-frota">⚓ Nossa Frota</div>
+        <h3>Alto Padrão</h3>
+        <p>Iates modernos equipados com tecnologia de ponta e o máximo de conforto para sua viagem.</p>
+        <img src="https://unsplash.com" alt="Iates">
+      </div>
+    </div>
+  </div>
+
+  <!-- ALUGUEL DE IATES -->
+  <div id="aluguel" class="secao">
+    <h1>Aluguel de Iates</h1>
+    <div class="card-iate">
+      <img src="https://unsplash.com" alt="Iate de Luxo Mar">
+      <h3>Splendour of the Seas</h3>
+      <p>Capacidade para 12 convidados, 4 cabines e tripulação inclusa.</p>
+      <div class="preco">R$ 15.000 / dia</div>
+      <button class="btn-reservar">Reservar Agora</button>
+    </div>
+    <div class="card-iate">
+      <img src="https://unsplash.com" alt="Interior do Iate">
+      <h3>Ocean Breeze Suite</h3>
+      <p>Suítes master de luxo com vista panorâmica para o oceano.</p>
+      <div class="preco">R$ 22.000 / dia</div>
+      <button class="btn-reservar">Reservar Agora</button>
+    </div>
+  </div>
+
+  <!-- DESTINOS -->
+  <div id="destinos" class="secao">
+    <h1>Nossos Destinos</h1>
+    <div class="card-destino">
+      <img src="https://unsplash.com" alt="Fernando de Noronha">
+      <h3>Fernando de Noronha</h3>
+      <p>O paraíso ecológico brasileiro com praias deslumbrantes.</p>
+    </div>
+    <div class="card-destino">
+      <img src="https://unsplash.com" alt="Bahamas">
+      <h3>Ilhas Bahamas</h3>
+      <p>Águas quentes, transparentes e ilhas desertas exclusivas.</p>
+    </div>
+  </div>
+
+  <!-- TRIPULACAO -->
+  <div id="tripulacao" class="secao">
+    <h1>Nossa Tripulação</h1>
+    <div class="card-membro">
+      <img src="https://unsplash.com" alt="Capitã Mariana">
+      <h3>Capitã Mariana</h3>
+      <p>10 anos de experiência em navegação internacional.</p>
+    </div>
+    <div class="card-membro">
+      <img src="https://unsplash.com" alt="Chef Ricardo">
